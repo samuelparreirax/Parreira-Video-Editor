@@ -1,0 +1,175 @@
+/**
+ * Centralized Portfolio Configuration for PARREIRA
+ * ------------------------------------------------
+ * Edit this file to update contact links, social URLs,
+ * and published portfolio projects without touching component code.
+ */
+
+export type ProjectCategory = 'YOUTUBE' | 'SHORT-FORM' | 'COMMERCIAL' | 'CINEMATIC';
+
+export interface ProjectItem {
+  id: string;
+  slotCode: string;
+  title: string;
+  category: ProjectCategory;
+  description: string;
+  formatLabel: string;
+  aspectRatio: '16:9' | '9:16' | '4:5';
+  /** Direct MP4 URL, YouTube URL, or Vimeo URL */
+  videoUrl: string;
+  /** Primary thumbnail image path or URL */
+  thumbnailUrl: string;
+  /** Optional fallback thumbnail URL if primary thumbnail is unavailable */
+  fallbackThumbnailUrl?: string;
+  isPlaceholder: boolean;
+}
+
+export interface ServiceItem {
+  id: string;
+  index: string;
+  title: string;
+  description: string;
+  features: string[];
+}
+
+export interface WorkflowStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export const BRAND_CONFIG = {
+  name: 'PARREIRA',
+  role: 'VIDEO EDITOR',
+  logoSrc: '/assets/aistudio/parreira_editor_logo_3523a46d.jpg',
+  personalPhotoSrc: '/assets/aistudio/WhatsApp_Image_2026-12-10_at_15.12.18_141392ac.jpeg',
+  coverBannerSrc: '/assets/aistudio/parreira_editor_capa_d3e2240f.jfif',
+  copyright: '© 2026 PARREIRA. ALL RIGHTS RESERVED.',
+  closingPhrase: 'EDIT WITH PURPOSE. TELL STORIES THAT MATTER.',
+};
+
+/**
+ * Contact & Social Configuration
+ */
+export const CONTACT_CONFIG = {
+  email: 'samuelparreiraxeditor@gmail.com',
+  discordHandle: '@samuelparreirax',
+  xHandle: '@samuelparreirax',
+  xUrl: 'https://x.com/samuelparreirax',
+  instagramHandle: '@samuelparreirax',
+  instagramUrl: 'https://www.instagram.com/samuelparreirax/',
+};
+
+export function getMailtoHref(email: string, subject?: string, body?: string): string {
+  const params = new URLSearchParams();
+  if (subject) params.set('subject', subject);
+  if (body) params.set('body', body);
+  const query = params.toString();
+  return `mailto:${email}${query ? `?${query}` : ''}`;
+}
+
+/**
+ * Published Portfolio Projects
+ * Add new completed edits here. Categories appear automatically when they contain projects.
+ */
+export const PORTFOLIO_PROJECTS: ProjectItem[] = [
+  {
+    id: 'first-video-edit',
+    slotCode: 'PROJECT 01',
+    title: 'YouTube Video Editing',
+    category: 'YOUTUBE',
+    description:
+      'YouTube video edit crafted with clean pacing, visual storytelling, and sound design.',
+    formatLabel: '16:9 YouTube Edit',
+    aspectRatio: '16:9',
+    videoUrl: 'https://www.youtube.com/embed/DOPhhYnJu30',
+    thumbnailUrl: 'https://img.youtube.com/vi/DOPhhYnJu30/maxresdefault.jpg',
+    fallbackThumbnailUrl: 'https://img.youtube.com/vi/DOPhhYnJu30/hqdefault.jpg',
+    isPlaceholder: false,
+  },
+];
+
+export const PORTFOLIO_CATEGORIES: Array<'ALL' | ProjectCategory> = [
+  'ALL',
+  'YOUTUBE',
+  'SHORT-FORM',
+  'COMMERCIAL',
+  'CINEMATIC',
+];
+
+export const SERVICES_LIST: ServiceItem[] = [
+  {
+    id: 'youtube-editing',
+    index: '01',
+    title: 'YouTube Video Editing',
+    description:
+      'Engaging long-form videos with professional pacing, storytelling, sound design, and visual elements designed to keep viewers watching.',
+    features: [
+      'Long-form editing',
+      'Storytelling and pacing',
+      'Sound design',
+      'Motion graphics',
+      'Color correction',
+    ],
+  },
+  {
+    id: 'short-form-content',
+    index: '02',
+    title: 'Short-Form Content',
+    description:
+      'Attention-grabbing vertical videos designed for modern social platforms and fast-moving audiences.',
+    features: [
+      'Instagram Reels',
+      'TikTok videos',
+      'YouTube Shorts',
+      'Dynamic captions',
+      'Fast-paced editing',
+    ],
+  },
+  {
+    id: 'commercial-creative-editing',
+    index: '03',
+    title: 'Commercial & Creative Editing',
+    description:
+      'Professional visual content that brings brands, products, and creative ideas to life.',
+    features: [
+      'Brand videos',
+      'Promotional content',
+      'Cinematic editing',
+      'Visual storytelling',
+      'Social media advertisements',
+    ],
+  },
+];
+
+export const SKILLS_LIST: string[] = [
+  'Adobe Premiere Pro',
+  'Video Editing',
+  'Storytelling',
+  'Sound Design',
+  'Color Correction',
+  'Motion Graphics',
+];
+
+export const WORKFLOW_STEPS: WorkflowStep[] = [
+  {
+    number: '01',
+    title: 'THE BRIEF',
+    description: 'Understanding your vision, goals, audience, and creative direction.',
+  },
+  {
+    number: '02',
+    title: 'THE EDIT',
+    description: 'Transforming your footage into a polished and engaging visual story.',
+  },
+  {
+    number: '03',
+    title: 'FEEDBACK',
+    description: 'Refining the edit based on your feedback and creative preferences.',
+  },
+  {
+    number: '04',
+    title: 'FINAL DELIVERY',
+    description: 'Delivering the finished project, ready for your audience.',
+  },
+];
