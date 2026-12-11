@@ -28,7 +28,7 @@ function getEmbedUrl(url: string): { type: 'iframe' | 'video'; src: string } | n
   if (ytMatch && ytMatch[1]) {
     return {
       type: 'iframe',
-      src: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`,
+      src: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0&playsinline=1`,
     };
   }
 

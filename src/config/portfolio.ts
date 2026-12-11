@@ -87,6 +87,20 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     fallbackThumbnailUrl: 'https://img.youtube.com/vi/DOPhhYnJu30/hqdefault.jpg',
     isPlaceholder: false,
   },
+  {
+    id: 'short-form-video-editing',
+    slotCode: 'PROJECT 02',
+    title: 'Short-Form Video Editing',
+    category: 'SHORT-FORM',
+    description:
+      'Vertical short-form edit crafted with fast-paced cuts, dynamic rhythm, and sound design.',
+    formatLabel: '9:16 YouTube Shorts',
+    aspectRatio: '9:16',
+    videoUrl: 'https://www.youtube.com/embed/6KkIxzLPXIY',
+    thumbnailUrl: 'https://img.youtube.com/vi/6KkIxzLPXIY/maxresdefault.jpg',
+    fallbackThumbnailUrl: 'https://img.youtube.com/vi/6KkIxzLPXIY/hqdefault.jpg',
+    isPlaceholder: false,
+  },
 ];
 
 export const PORTFOLIO_CATEGORIES: Array<'ALL' | ProjectCategory> = [
