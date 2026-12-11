@@ -101,6 +101,20 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     fallbackThumbnailUrl: 'https://img.youtube.com/vi/6KkIxzLPXIY/hqdefault.jpg',
     isPlaceholder: false,
   },
+  {
+    id: 'social-media-video-editing',
+    slotCode: 'PROJECT 03',
+    title: 'Social Media Video Editing',
+    category: 'SHORT-FORM',
+    description:
+      'Vertical social media edit built for retention, sharp pacing, and platform-native storytelling.',
+    formatLabel: '9:16 YouTube Shorts',
+    aspectRatio: '9:16',
+    videoUrl: 'https://www.youtube.com/embed/dcdFsqfcc-c',
+    thumbnailUrl: 'https://img.youtube.com/vi/dcdFsqfcc-c/maxresdefault.jpg',
+    fallbackThumbnailUrl: 'https://img.youtube.com/vi/dcdFsqfcc-c/hqdefault.jpg',
+    isPlaceholder: false,
+  },
 ];
 
 export const PORTFOLIO_CATEGORIES: Array<'ALL' | ProjectCategory> = [
