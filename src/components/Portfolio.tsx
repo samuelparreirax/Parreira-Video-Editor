@@ -67,7 +67,20 @@ export default function Portfolio({ onSelectProject }: PortfolioProps) {
   const [useFallbackThumb, setUseFallbackThumb] = useState<Record<string, boolean>>({});
   const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
 
-  const publishedProjects = PORTFOLIO_PROJECTS.filter((project) => !project.isPlaceholder);
+  const publishedProjects = PORTFOLIO_PROJECTS.filter((project) => !project.isPlaceholder)
+    .map((project, originalIndex) => ({ project, originalIndex }))
+    .sort((a, b) => {
+      const aFeatured = Boolean(a.project.isFeatured);
+      const bFeatured = Boolean(b.project.isFeatured);
+      if (aFeatured !== bFeatured) return aFeatured ? -1 : 1;
+      if (aFeatured && bFeatured) {
+        const aOrder = a.project.featuredOrder ?? Number.MAX_SAFE_INTEGER;
+        const bOrder = b.project.featuredOrder ?? Number.MAX_SAFE_INTEGER;
+        if (aOrder !== bOrder) return aOrder - bOrder;
+      }
+      return a.originalIndex - b.originalIndex;
+    })
+    .map(({ project }) => project);
 
   // Only show categories that contain published projects
   const availableCategories = PORTFOLIO_CATEGORIES.filter((cat) => {
@@ -162,7 +175,11 @@ export default function Portfolio({ onSelectProject }: PortfolioProps) {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                    className="group bg-[#050916] border border-[#155EEF]/25 rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#267BFF]/75 hover:shadow-[0_0_40px_rgba(21,94,239,0.24)] flex flex-col"
+                    className={`group bg-[#050916] border rounded-2xl overflow-hidden transition-all duration-300 flex flex-col ${
+                      project.isFeatured
+                        ? 'border-[#FFD21F]/40 hover:border-[#FFD21F]/80 hover:shadow-[0_0_40px_rgba(255,210,31,0.16)]'
+                        : 'border-[#155EEF]/25 hover:border-[#267BFF]/75 hover:shadow-[0_0_40px_rgba(21,94,239,0.24)]'
+                    }`}
                   >
                     {/* Clickable Thumbnail */}
                     <button
@@ -221,7 +238,15 @@ export default function Portfolio({ onSelectProject }: PortfolioProps) {
                     {/* Card Details */}
                     <div className="p-6 flex-1 flex flex-col justify-between gap-4">
                       <div>
-                        <div className="flex items-center gap-2 text-xs font-mono tracking-[0.14em] text-[#267BFF]">
+                        <div className="flex flex-wrap items-center gap-2 text-xs font-mono tracking-[0.14em] text-[#267BFF]">
+                          {project.isFeatured && (
+                            <>
+                              <span className="text-[#FFD21F] font-semibold">FEATURED</span>
+                              <span aria-hidden="true" className="text-[#9AA7BD]/50">
+                                ·
+                              </span>
+                            </>
+                          )}
                           <span>{project.category}</span>
                           <span aria-hidden="true" className="text-[#9AA7BD]/50">
                             ·

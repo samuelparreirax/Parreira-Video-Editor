@@ -22,6 +22,10 @@ export interface ProjectItem {
   /** Optional fallback thumbnail URL if primary thumbnail is unavailable */
   fallbackThumbnailUrl?: string;
   isPlaceholder: boolean;
+  /** Pin project to the top of Selected Work */
+  isFeatured?: boolean;
+  /** Explicit display order among featured projects (1 = first) */
+  featuredOrder?: number;
 }
 
 export interface ServiceItem {
@@ -114,6 +118,24 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     thumbnailUrl: 'https://img.youtube.com/vi/dcdFsqfcc-c/maxresdefault.jpg',
     fallbackThumbnailUrl: 'https://img.youtube.com/vi/dcdFsqfcc-c/hqdefault.jpg',
     isPlaceholder: false,
+    isFeatured: true,
+    featuredOrder: 1,
+  },
+  {
+    id: 'short-form-content-editing',
+    slotCode: 'PROJECT 04',
+    title: 'Short-Form Content Editing',
+    category: 'SHORT-FORM',
+    description:
+      'Vertical short-form edit focused on crisp pacing, visual hooks, and sound design.',
+    formatLabel: '9:16 YouTube Shorts',
+    aspectRatio: '9:16',
+    videoUrl: 'https://www.youtube.com/embed/VHEJChc7Yuw',
+    thumbnailUrl: 'https://img.youtube.com/vi/VHEJChc7Yuw/maxresdefault.jpg',
+    fallbackThumbnailUrl: 'https://img.youtube.com/vi/VHEJChc7Yuw/hqdefault.jpg',
+    isPlaceholder: false,
+    isFeatured: true,
+    featuredOrder: 2,
   },
 ];
 
