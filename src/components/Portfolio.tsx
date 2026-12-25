@@ -82,9 +82,10 @@ export default function Portfolio({ onSelectProject }: PortfolioProps) {
     })
     .map(({ project }) => project);
 
-  // Only show categories that contain published projects
+  // Keep ALL and YOUTUBE visible; show other categories when they contain published projects
   const availableCategories = PORTFOLIO_CATEGORIES.filter((cat) => {
     if (cat === 'ALL') return publishedProjects.length > 0;
+    if (cat === 'YOUTUBE') return true;
     return publishedProjects.some((project) => project.category === cat);
   });
 
@@ -289,13 +290,29 @@ export default function Portfolio({ onSelectProject }: PortfolioProps) {
             </AnimatePresence>
           </motion.div>
         ) : (
-          <div className="bg-[#050916] border border-[#155EEF]/25 rounded-2xl p-10 text-center max-w-2xl mx-auto">
+          <div className="bg-[#050916]/80 border border-[#155EEF]/25 rounded-2xl p-10 text-center max-w-2xl mx-auto">
+            <p className="font-mono text-xs tracking-[0.2em] text-[#267BFF] mb-2">
+              {safeActiveCategory === 'YOUTUBE' ? 'YOUTUBE' : 'PORTFOLIO'}
+            </p>
             <p className="font-display text-xl font-bold text-[#F5F7FF]">
-              New video edits are on the way.
+              {safeActiveCategory === 'YOUTUBE'
+                ? 'New YouTube projects coming soon.'
+                : 'New video edits are on the way.'}
             </p>
             <p className="mt-2 text-sm text-[#9AA7BD]">
-              Published projects added to your portfolio configuration will appear here automatically.
+              {safeActiveCategory === 'YOUTUBE'
+                ? 'Long-form YouTube edits will appear here as soon as they are published.'
+                : 'Published projects added to your portfolio configuration will appear here automatically.'}
             </p>
+            {safeActiveCategory !== 'ALL' && publishedProjects.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setActiveCategory('ALL')}
+                className="mt-6 inline-flex items-center justify-center px-5 py-2.5 text-xs font-display font-bold tracking-wider uppercase bg-[#0B1224] text-[#F5F7FF] border border-[#155EEF]/45 rounded-lg hover:border-[#FFD21F] hover:text-[#FFD21F] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD21F]"
+              >
+                VIEW ALL PROJECTS
+              </button>
+            )}
           </div>
         )}
       </div>

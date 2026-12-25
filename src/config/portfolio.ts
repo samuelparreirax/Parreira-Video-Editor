@@ -74,37 +74,9 @@ export function getMailtoHref(email: string, subject?: string, body?: string): s
 
 /**
  * Published Portfolio Projects
- * Add new completed edits here. Categories appear automatically when they contain projects.
+ * Add new completed edits here. Categories appear automatically when they contain projects (YOUTUBE is always kept visible).
  */
 export const PORTFOLIO_PROJECTS: ProjectItem[] = [
-  {
-    id: 'first-video-edit',
-    slotCode: 'PROJECT 01',
-    title: 'YouTube Video Editing',
-    category: 'YOUTUBE',
-    description:
-      'YouTube video edit crafted with clean pacing, visual storytelling, and sound design.',
-    formatLabel: '16:9 YouTube Edit',
-    aspectRatio: '16:9',
-    videoUrl: 'https://www.youtube.com/embed/DOPhhYnJu30',
-    thumbnailUrl: 'https://img.youtube.com/vi/DOPhhYnJu30/maxresdefault.jpg',
-    fallbackThumbnailUrl: 'https://img.youtube.com/vi/DOPhhYnJu30/hqdefault.jpg',
-    isPlaceholder: false,
-  },
-  {
-    id: 'short-form-video-editing',
-    slotCode: 'PROJECT 02',
-    title: 'Short-Form Video Editing',
-    category: 'SHORT-FORM',
-    description:
-      'Vertical short-form edit crafted with fast-paced cuts, dynamic rhythm, and sound design.',
-    formatLabel: '9:16 YouTube Shorts',
-    aspectRatio: '9:16',
-    videoUrl: 'https://www.youtube.com/embed/6KkIxzLPXIY',
-    thumbnailUrl: 'https://img.youtube.com/vi/6KkIxzLPXIY/maxresdefault.jpg',
-    fallbackThumbnailUrl: 'https://img.youtube.com/vi/6KkIxzLPXIY/hqdefault.jpg',
-    isPlaceholder: false,
-  },
   {
     id: 'social-media-video-editing',
     slotCode: 'PROJECT 03',
@@ -152,6 +124,22 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     isPlaceholder: false,
     isFeatured: true,
     featuredOrder: 3,
+  },
+  {
+    id: 'short-form-video-editing-0ExSkGfKTVk',
+    slotCode: 'PROJECT 06',
+    title: 'Short-Form Video Editing',
+    category: 'SHORT-FORM',
+    description:
+      'Vertical short-form edit crafted with clean pacing, engaging cuts, and sound design.',
+    formatLabel: '9:16 YouTube Shorts',
+    aspectRatio: '9:16',
+    videoUrl: 'https://www.youtube.com/embed/0ExSkGfKTVk',
+    thumbnailUrl: 'https://img.youtube.com/vi/0ExSkGfKTVk/maxresdefault.jpg',
+    fallbackThumbnailUrl: 'https://img.youtube.com/vi/0ExSkGfKTVk/hqdefault.jpg',
+    isPlaceholder: false,
+    isFeatured: true,
+    featuredOrder: 4,
   },
 ];
 
