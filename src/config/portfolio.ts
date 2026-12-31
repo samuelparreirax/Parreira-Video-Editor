@@ -157,6 +157,21 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     isFeatured: true,
     featuredOrder: 5,
   },
+  {
+    id: 'youtube-video-editing-K3oZGNvv2p8',
+    slotCode: 'PROJECT 08',
+    title: 'YouTube Video Editing',
+    category: 'YOUTUBE',
+    description:
+      'Long-form YouTube edit crafted with clean pacing, visual storytelling, and sound design.',
+    formatLabel: '16:9 YouTube Edit',
+    aspectRatio: '16:9',
+    videoUrl: 'https://www.youtube.com/embed/K3oZGNvv2p8',
+    thumbnailUrl: 'https://img.youtube.com/vi/K3oZGNvv2p8/maxresdefault.jpg',
+    fallbackThumbnailUrl: 'https://img.youtube.com/vi/K3oZGNvv2p8/hqdefault.jpg',
+    isPlaceholder: false,
+    isFeatured: false,
+  },
 ];
 
 export const PORTFOLIO_CATEGORIES: Array<'ALL' | ProjectCategory> = [
