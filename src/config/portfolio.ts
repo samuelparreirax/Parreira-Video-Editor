@@ -141,6 +141,22 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     isFeatured: true,
     featuredOrder: 4,
   },
+  {
+    id: 'youtube-shorts-editing-cZXrhF9pWSI',
+    slotCode: 'PROJECT 07',
+    title: 'YouTube Shorts Editing',
+    category: 'SHORT-FORM',
+    description:
+      'Vertical YouTube Shorts edit crafted with sharp pacing, clean cuts, and sound design.',
+    formatLabel: '9:16 YouTube Shorts',
+    aspectRatio: '9:16',
+    videoUrl: 'https://www.youtube.com/embed/cZXrhF9pWSI',
+    thumbnailUrl: 'https://img.youtube.com/vi/cZXrhF9pWSI/maxresdefault.jpg',
+    fallbackThumbnailUrl: 'https://img.youtube.com/vi/cZXrhF9pWSI/hqdefault.jpg',
+    isPlaceholder: false,
+    isFeatured: true,
+    featuredOrder: 5,
+  },
 ];
 
 export const PORTFOLIO_CATEGORIES: Array<'ALL' | ProjectCategory> = [
